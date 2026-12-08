@@ -17,7 +17,12 @@
  * Настройка — константы ниже. Папки только из белого списка FOLDERS.
  */
 
-const API_KEY   = 'change-me';                 // свой ключ; пустая строка — без проверки (не надо так)
+// Мастер-ключ сайта. 'change-me' — это маркер «не настроено», а не рабочий ключ: пока он такой
+// (или ключ пуст), API отвечает 500 (см. config_check()) и плейсхолдер не становится боевым ключом.
+// Реальное значение подставляется при деплое (deploy_ftp.sh переносит боевой ключ с сервера,
+// deploy_prodit.sh вписывает сюда сгенерированный ADMIN_KEY) либо задаётся через окружение VAPI_API_KEY
+// (см. api_key()). Хранить реальный ключ в git/в этом файле не нужно.
+const API_KEY   = 'change-me';
 const MEDIA_DIR = __DIR__;                     // корень сайта; пути папок ниже — от него
 const FOLDERS   = [                            // имя в API => папка на сервере
     'review' => 'review',
@@ -60,10 +65,27 @@ function request_key(): string
     return is_string($key) ? $key : '';
 }
 
+/** Итоговый мастер-ключ: приоритет у окружения (VAPI_API_KEY), иначе — константа API_KEY. */
+function api_key(): string
+{
+    $env = getenv('VAPI_API_KEY');
+    return is_string($env) && $env !== '' ? $env : API_KEY;
+}
+
+/** Fail-fast: без настроенного мастер-ключа API вообще не работает — защита от боевого 'change-me'. */
+function config_check(): void
+{
+    $key = api_key();
+    if ($key === '' || $key === 'change-me') {
+        fail(500, 'server misconfigured: API key is not set (define VAPI_API_KEY in the environment)');
+    }
+}
+
 /** Мастер-ключ сайта — доступ ко всем папкам и модерация. */
 function key_ok(): bool
 {
-    return API_KEY !== '' && hash_equals(API_KEY, request_key());
+    $key = api_key();
+    return $key !== '' && $key !== 'change-me' && hash_equals($key, request_key());
 }
 
 /** Папка пользователя u_<id>: открывается ключом этого источника (им делятся в чате). */
@@ -2034,6 +2056,7 @@ if ($isPost) {   // тело JSON → в $_GET, чтобы папка прове
         }
     }
 }
+config_check();
 check_key();
 match ($_GET['action'] ?? 'list') {
     'folders' => action_folders(),
