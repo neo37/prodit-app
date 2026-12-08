@@ -24,11 +24,11 @@
 ПЕРЕЕЗД Production IT НА НОВЫЙ СЕРВЕР И ДОМЕНЫ — что нужно (3.11.2026)
 
 1. ЧТО СЕЙЧАС ГДЕ
-   spacecode (144.91.83.27):
+   spacecode (<SPACECODE_IP>):
      - /opt/prodit            — API приложения (docker: php + centrifugo), .env с секретами, vapi_data/ (база, ключ Firebase)
      - /opt/spacecode-meet    — календарь (systemd spacecode-meet), /etc/spacecode-meet.env, /var/lib/spacecode-meet/meetings.db
      - /var/www/spacecode/meet — страница календаря; nginx: /prodit/, /prodit/connection/, /meet/api/
-   srv155 (155.212.161.75):  efir.umno.cloud — LiveKit + Meet + запись (/opt/livekit, infra/livekit/deploy.sh)
+   srv155 (<SRV155_IP>):  efir.umno.cloud — LiveKit + Meet + запись (/opt/livekit, infra/livekit/deploy.sh)
 
 2. ДАННЫЕ — СКОПИРОВАТЬ (остановив сервисы)
    - /opt/prodit/.env и /opt/prodit/vapi_data/ целиком (social.sqlite, fcm-service-account.json)

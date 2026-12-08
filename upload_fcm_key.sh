@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 [ -f fcm-service-account.json ] || { echo "нет fcm-service-account.json"; exit 1; }
 source .ftp.env
-HOST=${FTP_URL:-${FTP_HOST:-31.31.197.48}}; HOST=${HOST#*://}; HOST=${HOST%%/*}
+HOST=${FTP_URL:-${FTP_HOST:?задайте FTP_HOST (IP/host FTP-сервера) в .ftp.env}}; HOST=${HOST#*://}; HOST=${HOST%%/*}
 LFTP_PASSWORD="$FTP_PASS" lftp -c "set ssl:verify-certificate no; set net:max-retries 2; \
 open --env-password -u ${FTP_USER:?в .ftp.env нет FTP_USER} $HOST; put fcm-service-account.json -o /vapi_data/fcm-service-account.json; \
 chmod 600 /vapi_data/fcm-service-account.json; cls -l /vapi_data/fcm-service-account.json"
