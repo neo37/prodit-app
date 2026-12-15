@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сервер приложения Production IT на spacecode.business (144.91.83.27):
+# Сервер приложения Production IT на spacecode.business (IP — в DEPLOY_HOST, не в репозитории):
 #   https://spacecode.business/prodit/video_api.php   — тот же video_api.php, что у Умного плеера, + prodit_ext.php
 #   wss://spacecode.business/prodit/connection/websocket — Centrifugo (мгновенная доставка лички и звонков)
 # Своя база (/opt/prodit/vapi_data), свои пользователи. Секреты — /opt/prodit/.env (создаётся один раз, не перезаписывается),
@@ -7,7 +7,8 @@
 # Админка: https://spacecode.business/prodit/video_api.php?action=prodit_admin&key=<ключ> (ключ печатается в конце).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HOST=root@144.91.83.27
+# адрес сервера — из окружения, не в репозитории: DEPLOY_HOST=root@<SERVER_IP>
+HOST=${DEPLOY_HOST:?задайте DEPLOY_HOST=root@<SERVER_IP> (адрес сервера spacecode)}
 R=/opt/prodit
 
 ssh "$HOST" "mkdir -p $R/www $R/vapi_data $R/centrifugo && chown 33:33 $R/vapi_data && chmod 700 $R/vapi_data"

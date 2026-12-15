@@ -3,7 +3,8 @@
 # SMTP — те же ящики, что у umno.cloud (берутся из ~/send_mail_umno.py), код доступа — meet/.meet_key.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HOST=root@144.91.83.27
+# адрес сервера — из окружения, не в репозитории: DEPLOY_HOST=root@<SERVER_IP>
+HOST=${DEPLOY_HOST:?задайте DEPLOY_HOST=root@<SERVER_IP> (адрес сервера spacecode)}
 KEY=$(cat meet/.meet_key)
 
 echo "== сайт"

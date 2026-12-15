@@ -48,5 +48,11 @@ meet/deploy_meet.sh             # календарь встреч spacecode.busi
 Секреты (ключи подписи, `*keystore.properties`, `fcm-service-account.json`, `google-services.json`, `.ftp.env`) в репозиторий
 не входят — см. `.gitignore`.
 
+Серверные секреты и настройки берутся из окружения (`getenv`/`os.environ`), а не из кода: мастер-ключ API
+(`VAPI_API_KEY`), Centrifugo (`RT_*`), встречи (`MEET_KEY`), SMTP, проверяющие Google Play (`REVIEW_*`) и т.д.
+Полный список переменных с пояснениями — в [`.env.example`](.env.example); его копируют в приватный `.env` сервиса
+и заполняют. Адреса серверов для деплоя тоже задаются через окружение (`DEPLOY_HOST`, `FTP_HOST`/`FTP_URL`),
+а не хардкодятся в скриптах. `php/video_api.php` отвечает 500, пока мастер-ключ пуст или равен `change-me`.
+
 ## Лицензии сторонних библиотек
 LiveKit Android SDK — Apache-2.0, centrifuge-java — MIT, Firebase — условия Google, шрифт Onest — OFL.

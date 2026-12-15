@@ -13,6 +13,9 @@ __pycache__/
 *.keystore
 *keystore.properties
 admob.properties
+.env
+.env.*
+!.env.example
 .ftp.env
 fcm-service-account.json
 google-services.json*

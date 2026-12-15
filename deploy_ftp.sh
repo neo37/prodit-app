@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Заливка на magicbtn.online (FTP 31.31.197.48): video_api.php с сохранением боевых настроек + APK/version.json.
+# Заливка на magicbtn.online (FTP-хост — из .ftp.env, не в репозитории): video_api.php с сохранением боевых настроек + APK/version.json.
 #
 #   ./deploy_ftp.sh          — пароль берётся из .ftp.env (FTP_PASS=..., права 600, в git не класть)
 #
@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 [ -f .ftp.env ] || { echo "нет .ftp.env (FTP_PASS=...)"; exit 1; }
 # shellcheck disable=SC1091
 source .ftp.env
-HOST=${FTP_URL:-${FTP_HOST:-31.31.197.48}}
+HOST=${FTP_URL:-${FTP_HOST:?задайте FTP_HOST (IP/host FTP-сервера) в .ftp.env}}
 HOST=${HOST#*://}; HOST=${HOST%%/*}   # FTP_URL может быть ftp://host/ — нужен только host
 USER=${FTP_USER:?в .ftp.env нет FTP_USER}
 WWW=/www/magicbtn.online
